@@ -1,6 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/", destination: "/indore-shop/index.html" },
+      ],
+    };
+  },
   async headers() {
     return [
       {
@@ -20,7 +27,7 @@ const nextConfig: NextConfig = {
               "font-src 'self' https://fonts.gstatic.com",
               "img-src 'self' data: blob: https: https://i.ytimg.com",
               "connect-src 'self'",
-              "frame-src 'self' https://www.youtube.com https://youtube.com",
+              "frame-src 'self' https://www.youtube.com https://youtube.com https://www.youtube-nocookie.com https://www.instagram.com https://www.google.com",
               "frame-ancestors 'none'",
             ].join("; "),
           },
